@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Katrol Nilai (Login)</title>
+<style>
+:root{--bg:#f3f4f7;--card:#fff;--tx:#1b2230;--tx2:#667085;--bd:#e3e6ec;--bd2:#cbd1db;--ac:#1d5fd1;--acbg:#e8f0fd;--ok:#17703a;--okbg:#e6f5ec;--er:#b42318;--erbg:#fdecea;--hd:#f1f3f7;--sh:0 1px 2px rgba(16,24,40,.06)}
+@media(prefers-color-scheme:dark){:root{--bg:#16181d;--card:#21242b;--tx:#eceef2;--tx2:#a0a6b2;--bd:#343843;--bd2:#4b5160;--ac:#7aa7f5;--acbg:#1d3358;--ok:#7fd49c;--okbg:#17361f;--er:#f4a29b;--erbg:#4a1b17;--hd:#2a2e37;--sh:none}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1640px;margin:0 auto;padding:18px 24px 40px}
+h1{font-size:23px;font-weight:700;margin:0 0 2px;letter-spacing:-.01em}
+.sub{color:var(--tx2);font-size:14px;margin:0 0 10px}
+.steps{display:flex;gap:22px;flex-wrap:wrap;color:var(--tx2);font-size:13.5px;margin:0 0 14px}
+.steps b{display:inline-flex;width:21px;height:21px;border-radius:50%;background:var(--ac);color:var(--card);align-items:center;justify-content:center;font-size:12px;margin-right:7px}
+.foot{color:var(--tx2);font-size:12.5px;margin:18px 0 0;text-align:center}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
+.card h2{font-size:15px;font-weight:650;margin:0 0 2px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bar{display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.bar .grp{display:flex;gap:6px;align-items:center}
+label{font-size:13px;color:var(--tx2)}
+input,select,textarea,button{font:inherit;color:var(--tx)}
+input[type=text],select,textarea{background:var(--card);border:1px solid var(--bd2);border-radius:9px;padding:7px 10px;min-width:0}
+input[type=text]:focus,select:focus,textarea:focus{outline:2px solid var(--ac);outline-offset:-1px;border-color:var(--ac)}
+textarea{width:100%;font-size:13px;font-family:ui-monospace,Menlo,monospace}
+button{background:var(--card);border:1px solid var(--bd2);border-radius:9px;padding:8px 14px;cursor:pointer;font-size:14px}
+button:hover{background:var(--hd)}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.45;cursor:default}
+button.pri{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:600}
+button.pri:hover{filter:brightness(1.08);background:var(--ac)}
+button.sm{padding:5px 10px;font-size:13px}
+button.danger{color:var(--er);border-color:var(--er);background:var(--card)}
+button.ghost{border-color:transparent;background:transparent;color:var(--tx2)}
+button.ghost:hover{background:var(--hd)}
+.seg{display:inline-flex;border:1px solid var(--bd2);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg .chip{border:0;border-radius:0;background:transparent;padding:6px 13px;font-size:13.5px}
+.seg .chip+.chip{border-left:1px solid var(--bd2)}
+.seg .chip.on{background:var(--ac);color:#fff;font-weight:600}
+.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:12px;width:fit-content;max-width:100%}
+table{border-collapse:collapse;font-size:14px;table-layout:fixed}
+th,td{padding:0;border-bottom:1px solid var(--bd);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+th{background:var(--hd);font-weight:600;font-size:12.5px;text-align:right;padding:8px 10px;color:var(--tx2);overflow:hidden;text-overflow:ellipsis}
+th.grp{text-align:center;border-left:1px solid var(--bd)}
+th.nm,td.nm{position:sticky;left:0;background:var(--card);text-align:left;z-index:1}
+th.nm{background:var(--hd)}
+th.src{padding:4px 6px;cursor:pointer}
+th.src.sel{background:var(--acbg)}
+th.rs{color:var(--ok);background:var(--okbg)}
+.hc{display:flex;align-items:center;gap:2px}
+.hin{flex:1;width:100%;border:1px solid transparent!important;background:transparent!important;text-align:right;font-weight:600;font-size:13px;padding:4px 6px!important;color:var(--tx)}
+.hin:hover{border-color:var(--bd2)!important}
+.hx{border:0;background:transparent;color:var(--tx2);padding:2px 7px;font-size:15px;line-height:1;border-radius:6px}
+.hx:hover{background:var(--erbg);color:var(--er)}
+.hx.arm{background:var(--er);color:#fff;font-size:12px;padding:3px 7px}
+td input{width:100%;border:0!important;border-radius:0!important;background:transparent!important;padding:10px 10px!important;font-size:14px;outline:0!important}
+td input:focus{background:var(--acbg)!important;box-shadow:inset 0 0 0 2px var(--ac)}
+td input.c{text-align:right}
+td.res{text-align:right;padding:10px 10px;font-weight:600;color:var(--ok)}
+td.del{text-align:center}
+td.del button{border-color:transparent;background:transparent;color:var(--tx2);padding:3px 9px;font-size:16px}
+td.del button:hover{background:var(--erbg);color:var(--er)}
+.badge{font-size:13px;padding:8px 11px;border-radius:9px;margin-top:10px}
+.badge:empty{display:none}
+.badge.ok{background:var(--okbg);color:var(--ok)}
+.badge.er{background:var(--erbg);color:var(--er)}
+.tab{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.tab button{border-radius:999px;padding:7px 18px;white-space:nowrap}
+.tab button.on{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:600}
+.tab button.add{border-style:dashed;color:var(--tx2)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}
+.side{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding-right:2px}
+@media(max-width:1100px){.main{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none}}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fld label{display:block;margin-bottom:3px}
+.fld input,.fld select{width:100%}
+.tier{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 32px;gap:6px;margin-bottom:6px;align-items:center}
+.tier input{width:100%;text-align:center}
+.tier.hd{margin-bottom:3px;text-align:center}
+.h{font-size:12.5px;color:var(--tx2)}
+.msg{font-size:12.5px;color:var(--tx2);margin:6px 0 0}
+details{border-top:1px solid var(--bd);padding:10px 0 0;margin-top:10px}
+details summary{cursor:pointer;font-size:14px;font-weight:600}
+details[open] summary{margin-bottom:8px}
+.chk{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:14px;color:var(--tx)}
+.chk input{margin-top:4px}
+td.selc,td.selc input{background:var(--acbg)!important}
+body.nosel,body.nosel *{user-select:none;-webkit-user-select:none}
+td.rk,th.rk{text-align:center;color:var(--tx2);font-size:12.5px;padding:0 6px}
+tfoot td{padding:8px 6px;border-bottom:0;text-align:right;border-top:1px solid var(--bd)}
+tfoot td.nm{background:var(--card)}
+.chip{font-size:13px}
+#selbar{display:none;margin-top:10px;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;background:var(--acbg);color:var(--ac);border-radius:9px;padding:7px 11px}
+.copyrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.login{max-width:440px;margin:28px auto}
+.login input[type=text]{width:100%;margin:4px 0 12px}
+.login button.pri{width:100%}
+.locked .steps,.locked .sub{display:none}
+.locked h1{text-align:center;margin-top:24px}
+#who{display:block;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Katrol Nilai</h1>
+<p class="sub">Naikkan nilai siswa ke rentang yang kamu tentukan, tetap adil: urutan peringkat tidak berubah dan nilai sama tetap sama.</p>
+<div class="steps"><span><b>1</b>Atur jumlah siswa, tempel nama dan nilai dari Excel</span><span><b>2</b>Tentukan rentang nilai di panel Aturan katrol</span><span><b>3</b>Klik Salin hasil, tempel ke Excel</span></div>
+<div id="app"></div>
+<p class="foot">Data nilai tersimpan otomatis di browser ini dan tidak dikirim ke mana pun.<span id="who"></span></p>
+</div>
+<script>
+function parseNum(s){
+  if(s===null||s===undefined) return NaN;
+  s=String(s).trim().replace(',','.');
+  if(s==='') return NaN;
+  var n=Number(s);
+  return isFinite(n)?n:NaN;
+}
+function roundTo(x,d){
+  var f=Math.pow(10,d);
+  return Math.round((x+Number.EPSILON)*f)/f;
+}
+function katrol(values,cfg){
+  var out=values.map(function(){return NaN;});
+  var idx=[];
+  values.forEach(function(v,i){ if(!isNaN(v)) idx.push(i); });
+  if(!idx.length) return {out:out,uncovered:0};
+  var vals=idx.map(function(i){return values[i];});
+  var uncovered=0;
+  function rankOf(v){ var c=0; for(var k=0;k<vals.length;k++){ if(vals[k]>v) c++; } return 1+c; }
+  function lin(v,lo,hi,a,b,flat){ return hi===lo?flat:a+(v-lo)/(hi-lo)*(b-a); }
+  var lo0=Math.min.apply(null,vals), hi0=Math.max.apply(null,vals);
+  idx.forEach(function(i){
+    var v=values[i], r=v;
+    if(cfg.mode==='range'){
+      r=lin(v,lo0,hi0,cfg.min,cfg.max,(cfg.min+cfg.max)/2);
+    }else{
+      var rk=rankOf(v), t=null;
+      for(var q=0;q<cfg.tiers.length;q++){
+        if(rk>=cfg.tiers[q].from&&rk<=cfg.tiers[q].to){ t=cfg.tiers[q]; break; }
+      }
+      if(t){
+        var mem=vals.filter(function(x){ var k=rankOf(x); return k>=t.from&&k<=t.to; });
+        var lo=Math.min.apply(null,mem), hi=Math.max.apply(null,mem);
+        r=lin(v,lo,hi,t.min,t.max,t.max);
+      }else{ uncovered++; r=v; }
+    }
+    if(cfg.noDown) r=Math.max(r,v);
+    out[i]=roundTo(r,cfg.dec);
+  });
+  return {out:out,uncovered:uncovered};
+}
+function checkFair(values,res,cfg){
+  var out=res.out, order=[];
+  values.forEach(function(v,i){ if(!isNaN(v)) order.push(i); });
+  order.sort(function(a,b){return values[a]-values[b];});
+  var inv=0, over=0;
+  for(var k=1;k<order.length;k++){
+    var a=order[k-1], b=order[k];
+    if(values[a]===values[b]){ if(out[a]!==out[b]) inv++; }
+    else if(out[a]>out[b]) inv++;
+  }
+  if(cfg.mode==='range'){
+    order.forEach(function(i){ if(out[i]>cfg.max+1e-9||out[i]<cfg.min-1e-9) over++; });
+  }
+  var notes=[];
+  if(over) notes.push(over+' nilai di luar rentang karena tidak diturunkan');
+  if(res.uncovered) notes.push(res.uncovered+' siswa belum masuk kelompok (nilai tidak diubah)');
+  if(inv) return {ok:false,msg:'Ada urutan terbalik, cek rentang tiap kelompok'+(notes.length?' · '+notes.join(' · '):'')};
+  return {ok:true,msg:'Urutan aman, nilai kembar sama'+(notes.length?' · '+notes.join(' · '):'')};
+}
+if(typeof module!=='undefined') module.exports={parseNum:parseNum,roundTo:roundTo,katrol:katrol,checkFair:checkFair};
+
+</script>
+<script>
+var KEY='katrol-v2';
+function uid(){return Math.random().toString(36).slice(2,8);}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function defCfg(){return {mode:'range',min:'85',max:'95',tiers:[{from:'1',to:'5',min:'93',max:'95'},{from:'6',to:'15',min:'90',max:'92'},{from:'16',to:'',min:'85',max:'89'}],noDown:true,dec:1};}
+function cloneCfg(c){return JSON.parse(JSON.stringify(c));}
+function newCol(name,cfg){return {id:uid(),name:name,cfg:cfg?cloneCfg(cfg):defCfg(),custom:false};}
+function newSub(name,colNames,nRows){
+  var cols=colNames.map(function(n){return newCol(n);});
+  var rows=[];for(var i=0;i<nRows;i++)rows.push({n:'',v:{}});
+  return {id:uid(),name:name,cols:cols,rows:rows,avg:false,withLabel:false,sortBy:''};
+}
+function initState(){
+  var s1=newSub('Matematika',['Nilai 1'],5);
+  return {v:3,subs:[s1],active:s1.id,sel:s1.cols[0].id,sep:',',arm:'',layout:'group'};
+}
+var S=null;
+try{var raw=localStorage.getItem(KEY)||localStorage.getItem('katrol-v1');if(raw)S=JSON.parse(raw);}catch(e){S=null;}
+if(!S||!S.subs||!S.subs.length)S=initState();
+S.arm='';
+S.subs.forEach(function(x){if(x.sortBy===undefined)x.sortBy='';});
+if(S.v!==3){
+  var DEF=['Matematika','B. Indonesia','IPAS','PPKn','B. Bali','B. Inggris'];
+  var emptySub=function(x){return x.rows.every(function(r){return !r.n&&Object.keys(r.v).every(function(k){return !r.v[k];});});};
+  var keep=S.subs.filter(function(x){return !(DEF.indexOf(x.name)>=0&&emptySub(x));});
+  if(!keep.length)keep=[S.subs[0]];
+  S.subs=keep;S.v=3;S.layout='group';
+  if(!S.subs.some(function(x){return x.id===S.active;}))S.active=S.subs[0].id;
+}
+if(!S.layout)S.layout='group';
+S.subs.forEach(function(x){x.cols.forEach(function(c,i){if(c.custom===undefined)c.custom=i>0&&JSON.stringify(c.cfg)!==JSON.stringify(x.cols[0].cfg);});});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function sub(){var s=S.subs.filter(function(x){return x.id===S.active;})[0];if(!s){s=S.subs[0];S.active=s.id;}return s;}
+function selCol(s){var c=s.cols.filter(function(x){return x.id===S.sel;})[0];if(!c){c=s.cols[0];S.sel=c?c.id:'';}return c;}
+function toCfg(c){
+  var o={mode:c.mode,noDown:!!c.noDown,dec:+c.dec};
+  if(c.mode==='range'){
+    o.min=parseNum(c.min);o.max=parseNum(c.max);
+    if(isNaN(o.min)||isNaN(o.max))return {err:'Isi nilai min dan maks dulu'};
+    if(o.min>o.max)return {err:'Nilai min tidak boleh lebih besar dari maks'};
+    return {cfg:o};
+  }
+  o.tiers=[];
+  c.tiers.forEach(function(t){
+    var f=parseNum(t.from),to=String(t.to).trim()===''?Infinity:parseNum(t.to),mi=parseNum(t.min),ma=parseNum(t.max);
+    if(!isNaN(f)&&!isNaN(to)&&!isNaN(mi)&&!isNaN(ma))o.tiers.push({from:f,to:to,min:Math.min(mi,ma),max:Math.max(mi,ma)});
+  });
+  if(!o.tiers.length)return {err:'Isi minimal satu kelompok peringkat'};
+  return {cfg:o};
+}
+function calc(s,col){
+  var vals=s.rows.map(function(r){return parseNum(r.v[col.id]);});
+  var t=toCfg(col.cfg);
+  if(t.err)return {vals:vals,out:vals.map(function(){return NaN;}),chk:{ok:false,msg:t.err}};
+  var res=katrol(vals,t.cfg);
+  return {vals:vals,out:res.out,chk:checkFair(vals,res,t.cfg)};
+}
+function fmt(n,dec,sep){if(isNaN(n))return '';return n.toFixed(dec).replace('.',sep);}
+function avgOf(calcs,i){
+  var sum=0,n=0;calcs.forEach(function(c){var v=c.out[i];if(!isNaN(v)){sum+=v;n++;}});
+  return n?sum/n:NaN;
+}
+var CALC={},ORDER=[],RANK=[],SEL=null,FOLLOW='',FOLLOWNAMES=false;
+function computeAll(){
+  var s=sub();CALC={};
+  s.cols.forEach(function(c){CALC[c.id]=calc(s,c);});
+}
+function computeOrder(){
+  var s=sub(),n=s.rows.length,keys=[],i;
+  var calcs=s.cols.map(function(c){return CALC[c.id];});
+  for(i=0;i<n;i++){
+    if(s.sortBy==='avg')keys.push(avgOf(calcs,i));
+    else if(s.sortBy==='sel'){var sc=selCol(s);keys.push(sc?CALC[sc.id].vals[i]:NaN);}
+    else keys.push(0);
+  }
+  ORDER=[];for(i=0;i<n;i++)ORDER.push(i);
+  RANK=[];
+  if(!s.sortBy){for(i=0;i<n;i++)RANK.push('');return;}
+  ORDER.sort(function(a,b){
+    var ka=keys[a],kb=keys[b],na=isNaN(ka),nb=isNaN(kb);
+    if(na&&nb)return a-b;if(na)return 1;if(nb)return -1;
+    return kb-ka||a-b;
+  });
+  ORDER.forEach(function(oi,p){
+    var k=keys[oi];
+    if(isNaN(k)){RANK.push('');return;}
+    var c=0;keys.forEach(function(x){if(!isNaN(x)&&x>k)c++;});
+    RANK.push(c+1);
+  });
+}
+function recompute(){
+  var s=sub();computeAll();
+  var calcs=s.cols.map(function(c){return CALC[c.id];});
+  s.rows.forEach(function(r,i){
+    s.cols.forEach(function(c){
+      var el=document.getElementById('r_'+i+'_'+c.id);
+      if(el)el.textContent=fmt(CALC[c.id].out[i],+c.cfg.dec,S.sep);
+    });
+    var ae=document.getElementById('a_'+i);
+    if(ae)ae.textContent=fmt(avgOf(calcs,i),2,S.sep);
+  });
+  s.cols.forEach(function(c){
+    var h=document.getElementById('k_'+c.id);
+    if(h)h.textContent=resLabel(c)+' '+(CALC[c.id].chk.ok?'✓':'!');
+  });
+  var sc=selCol(s),b=document.getElementById('chk');
+  if(b&&sc){var k=CALC[sc.id].chk;b.className='badge '+(k.ok?'ok':'er');b.textContent=k.msg;}
+}
+function info(g,s){
+  var n=s.cols.length;
+  if(g===0)return {t:'n'};
+  if(g===1+2*n)return {t:'v'};
+  if(S.layout!=='pair')return g<=n?{t:'a',j:g-1}:{t:'r',j:g-n-1};
+  return g%2===1?{t:'a',j:(g-1)/2}:{t:'r',j:g/2-1};
+}
+function resLabel(c){return S.layout!=='pair'?c.name+' katrol':'katrol';}
+var DET={},TSPAN=null;
+function rl(c){return resLabel(c)+(c.custom?' *':'');}
+function fmtN(x){return String(Math.round(x*100)/100);}
+function render(){
+  var s=sub(),sc=selCol(s),h='',nc=s.cols.length,grp=S.layout!=='pair',n=nc;
+  EDIT=null;computeAll();computeOrder();
+  var others=S.subs.filter(function(x){return x.id!==s.id;});
+  if(!others.some(function(x){return x.id===FOLLOW;}))FOLLOW=others.length?others[0].id:'';
+
+  h+='<div class="tab">';
+  S.subs.forEach(function(x){h+='<button class="'+(x.id===S.active?'on':'')+'" data-act="tab" data-id="'+x.id+'">'+esc(x.name||'Tanpa nama')+'</button>';});
+  h+='<button class="add" data-act="addtab" aria-label="Tambah mapel">+ Mapel baru</button></div>';
+
+  h+='<div class="main"><div class="left">';
+  h+='<div class="card"><div class="row"><label for="subname">Nama mapel</label><input type="text" id="subname" data-act="subname" value="'+esc(s.name)+'" style="flex:1;min-width:160px;font-weight:600" aria-label="Nama mapel">';
+  h+='<button class="sm" data-act="dupsub" title="Buat mapel baru dengan aturan, kolom, dan nama siswa yang sama (nilai kosong)">Duplikat mapel</button><button class="sm danger" data-act="deltab">'+(S.arm==='tab'?'Yakin hapus?':'Hapus mapel')+'</button></div></div>';
+
+  h+='<div class="card">';
+  h+='<div class="bar"><div class="grp"><button class="sm" id="undo" data-act="undo">↶ Undo</button><button class="sm" id="redo" data-act="redo">Redo ↷</button></div>';
+  h+='<div class="grp"><label for="nrows">Jumlah siswa</label><input type="text" inputmode="numeric" id="nrows" value="'+s.rows.length+'" style="width:64px"><button class="sm" data-act="setrows">Atur</button><button class="sm" data-act="addrow">+ 1 siswa</button></div>';
+  h+='<div class="grp"><button class="sm" data-act="addcol">+ Kolom nilai</button></div></div>';
+  h+='<div class="bar"><div class="grp"><span class="h">Urutkan</span><div class="seg">';
+  h+='<button class="chip'+(!s.sortBy?' on':'')+'" data-act="sort" data-v="">Sesuai input</button>';
+  h+='<button class="chip'+(s.sortBy==='sel'?' on':'')+'" data-act="sort" data-v="sel">'+(nc>1?'Peringkat '+esc(sc?sc.name:''):'Peringkat')+'</button>';
+  if(nc>1)h+='<button class="chip'+(s.sortBy==='avg'?' on':'')+'" data-act="sort" data-v="avg">Rata-rata</button>';
+  h+='</div></div>';
+  if(nc>1){
+    h+='<div class="grp"><span class="h">Tampilan</span><div class="seg">';
+    h+='<button class="chip'+(grp?' on':'')+'" data-act="layout" data-v="group">Asli kiri, katrol kanan</button>';
+    h+='<button class="chip'+(!grp?' on':'')+'" data-act="layout" data-v="pair">Selang-seling</button></div></div>';
+  }
+  h+='</div>';
+
+  var wA=120,wR=130,wV=110,wNm=280,wRk=48,wDel=46,tw=wNm+wDel+(s.sortBy?wRk:0)+(s.avg?wV:0)+nc*(wA+wR);
+  h+='<div class="tw"><table style="width:'+tw+'px"><colgroup>'+(s.sortBy?'<col style="width:'+wRk+'px">':'')+'<col style="width:'+wNm+'px">';
+  var cgA='<col style="width:'+wA+'px">',cgR='<col style="width:'+wR+'px">';
+  if(grp){for(var q1=0;q1<nc;q1++)h+=cgA;for(var q2=0;q2<nc;q2++)h+=cgR;}
+  else{for(var q3=0;q3<nc;q3++)h+=cgA+cgR;}
+  h+=(s.avg?'<col style="width:'+wV+'px">':'')+'<col style="width:'+wDel+'px"></colgroup><thead>';
+  var rk=s.sortBy?'<th class="rk"></th>':'';
+  if(grp&&nc){
+    h+='<tr>'+rk+'<th class="nm"></th><th class="grp" colspan="'+nc+'">Nilai asli</th><th class="grp rs" colspan="'+(nc+(s.avg?1:0))+'">Hasil katrol</th><th></th></tr>';
+  }
+  h+='<tr>'+(s.sortBy?'<th class="rk">#</th>':'')+'<th class="nm">Nama siswa</th>';
+  var thA=[],thR=[];
+  s.cols.forEach(function(c){
+    var armed=S.arm==='col:'+c.id;
+    thA.push('<th class="src'+(c.id===S.sel?' sel':'')+'" data-act="sel" data-c="'+c.id+'"><div class="hc"><input type="text" class="hin" data-act="colname" data-c="'+c.id+'" value="'+esc(c.name)+'" aria-label="Nama kolom"'+' title="Klik untuk mengganti nama kolom">'+(nc>1?'<button class="hx'+(armed?' arm':'')+'" data-act="delcolid" data-c="'+c.id+'" title="Hapus kolom ini" aria-label="Hapus kolom">'+(armed?'Hapus?':'×')+'</button>':'')+'</div></th>');
+    thR.push('<th class="rs" id="k_'+c.id+'" data-act="sel" data-c="'+c.id+'">'+esc(rl(c))+'</th>');
+  });
+  var avgTh=s.avg?'<th class="rs">Rata-rata</th>':'';
+  if(grp)h+=thA.join('')+thR.join('')+avgTh;
+  else{for(var j0=0;j0<nc;j0++)h+=thA[j0]+thR[j0];h+=avgTh;}
+  h+='<th></th></tr></thead><tbody>';
+  ORDER.forEach(function(i,p){
+    var r=s.rows[i];
+    h+='<tr data-i="'+i+'">';
+    if(s.sortBy)h+='<td class="rk">'+RANK[p]+'</td>';
+    h+='<td class="nm" data-p="'+p+'" data-g="0"><input type="text" data-act="name" data-r="'+i+'" value="'+esc(r.n)+'" placeholder="Siswa '+(i+1)+'"></td>';
+    var tA=[],tR=[];
+    s.cols.forEach(function(c,j){
+      tA.push('<td data-p="'+p+'" data-g="'+(grp?1+j:1+2*j)+'"><input class="c" inputmode="decimal" data-act="cell" data-r="'+i+'" data-c="'+c.id+'" value="'+esc(r.v[c.id]||'')+'"></td>');
+      tR.push('<td class="res" id="r_'+i+'_'+c.id+'" data-p="'+p+'" data-g="'+(grp?1+n+j:2+2*j)+'"></td>');
+    });
+    if(grp)h+=tA.join('')+tR.join('');
+    else{for(var j1=0;j1<nc;j1++)h+=tA[j1]+tR[j1];}
+    if(s.avg)h+='<td class="res" id="a_'+i+'" data-p="'+p+'" data-g="'+(1+2*nc)+'"></td>';
+    h+='<td class="del"><button data-act="delrow" data-r="'+i+'" aria-label="Hapus siswa ini" title="Hapus siswa ini">×</button></td></tr>';
+  });
+  h+='</tbody><tfoot><tr>'+(s.sortBy?'<td></td>':'')+'<td class="nm"></td>';
+  var btn=function(c){return '<td><button class="sm" data-act="copycolid" data-c="'+c.id+'">Salin</button></td>';};
+  if(grp){
+    if(nc)h+='<td colspan="'+nc+'"></td>';
+    s.cols.forEach(function(c){h+=btn(c);});
+  }else{
+    s.cols.forEach(function(c){h+='<td></td>'+btn(c);});
+  }
+  if(s.avg)h+='<td></td>';
+  h+='<td></td></tr></tfoot></table></div>';
+  h+='<div id="selbar"><span id="selinfo"></span><button class="sm" data-act="copysel">Salin blok</button><button class="sm" data-act="clearsel">Hapus isi blok</button></div>';
+  h+='<div class="copyrow">';
+  if(nc===1)h+='<button class="pri" data-act="copyall">Salin hasil katrol</button>';
+  else h+='<button class="pri" data-act="copyall">Salin semua hasil</button><button data-act="copycol">Salin kolom '+esc(sc?sc.name:'')+'</button>';
+  h+='<span class="h">atau blok sel di tabel dengan mouse, lalu Ctrl+C</span></div>';
+  h+='<p class="msg" id="cmsg">Klik sel nama paling atas, lalu tempel (Ctrl+V) dari Excel. Panah dan Enter memindahkan sel.</p>';
+  h+='<textarea id="fb" rows="4" style="display:none;margin-top:6px" readonly></textarea>';
+  h+='</div></div>';
+
+  h+='<div class="side">';
+  if(sc){
+    var g=sc.cfg;
+    h+='<div class="card"><h2>Aturan katrol</h2>';
+    h+='<p class="msg" style="margin:0 0 12px">'+(nc>1&&sc.custom?'Khusus kolom '+esc(sc.name)+' (bertanda *), tidak ikut berubah saat kolom lain diatur.':(nc>1?'Berlaku untuk semua kolom nilai.':'Hasil di tabel langsung berubah saat angka diganti.'))+'</p>';
+    h+='<div class="g2"><div class="fld"><label for="mode">Cara katrol</label><select id="mode" data-act="mode"><option value="range"'+(g.mode==='range'?' selected':'')+'>Satu rentang</option><option value="tiers"'+(g.mode==='tiers'?' selected':'')+'>Beda per peringkat</option></select></div>';
+    h+='<div class="fld"><label for="dec">Pembulatan</label><select id="dec" data-act="dec"><option value="0"'+(+g.dec===0?' selected':'')+'>Bulat</option><option value="1"'+(+g.dec===1?' selected':'')+'>1 desimal</option><option value="2"'+(+g.dec===2?' selected':'')+'>2 desimal</option></select></div></div>';
+    if(g.mode==='range'){
+      h+='<div class="g2" style="margin-top:10px"><div class="fld"><label for="cmin">Nilai terendah</label><input type="text" id="cmin" inputmode="decimal" data-act="cmin" value="'+esc(g.min)+'"></div><div class="fld"><label for="cmax">Nilai tertinggi</label><input type="text" id="cmax" inputmode="decimal" data-act="cmax" value="'+esc(g.max)+'"></div></div>';
+    }else{
+      h+='<div style="margin-top:12px"><div class="tier hd h"><span>Dari</span><span>Sampai</span><span>Min</span><span>Maks</span><span></span></div>';
+      g.tiers.forEach(function(t,i){
+        h+='<div class="tier"><input type="text" inputmode="numeric" data-act="tier" data-k="from" data-i="'+i+'" value="'+esc(t.from)+'" aria-label="Dari peringkat"><input type="text" inputmode="numeric" data-act="tier" data-k="to" data-i="'+i+'" value="'+esc(t.to)+'" placeholder="akhir" aria-label="Sampai peringkat"><input type="text" inputmode="decimal" data-act="tier" data-k="min" data-i="'+i+'" value="'+esc(t.min)+'" aria-label="Nilai terendah"><input type="text" inputmode="decimal" data-act="tier" data-k="max" data-i="'+i+'" value="'+esc(t.max)+'" aria-label="Nilai tertinggi"><button class="sm" data-act="tierdel" data-i="'+i+'" aria-label="Hapus kelompok" title="Hapus kelompok">×</button></div>';
+      });
+      h+='<button class="sm" data-act="tieradd">+ Kelompok</button><p class="msg">Dari dan Sampai = nomor peringkat. Min dan Maks = nilai setelah katrol. Angka kelompok berikutnya terisi otomatis, tapi tetap bisa diganti. Kosongkan "Sampai" untuk peringkat terakhir.</p></div>';
+    }
+    h+='<label class="chk"><input type="checkbox" data-act="nodown"'+(g.noDown?' checked':'')+'> <span>Nilai hasil tidak boleh lebih rendah dari nilai asli</span></label>';
+    if(nc>1)h+='<label class="chk"><input type="checkbox" data-act="custom"'+(sc.custom?' checked':'')+'> <span>Aturan khusus untuk kolom '+esc(sc.name)+' saja</span></label>';
+    if(nc>1&&sc.custom)h+='<div class="row" style="margin-top:8px"><button class="sm" data-act="applyall">Samakan semua kolom dengan kolom ini</button></div>';
+    h+='<div id="chk" class="badge"></div></div>';
+  }
+
+  h+='<div class="card" style="padding-top:6px">';
+  if(others.length){
+    h+='<details data-det="rules"'+(DET.rules?' open':'')+'><summary>Pakai aturan dari mapel lain</summary>';
+    h+='<div class="row"><select data-act="followsel" style="flex:1">';
+    others.forEach(function(x){h+='<option value="'+x.id+'"'+(x.id===FOLLOW?' selected':'')+'>'+esc(x.name)+'</option>';});
+    h+='</select><button class="sm pri" data-act="follow">Ikuti aturan</button></div>';
+    h+='<label class="chk" style="font-size:13px"><input type="checkbox" data-act="follownames"'+(FOLLOWNAMES?' checked':'')+'> <span>Ikut salin nama dan jumlah siswa (nilai tidak ikut)</span></label>';
+    h+='<div class="row" style="margin-top:8px"><button class="sm" data-act="rulesall">Pakai aturan mapel ini ke semua mapel lain</button></div>';
+    h+='<p class="msg" id="rmsg">Kolom ke-1 mengikuti kolom ke-1 mapel sumber, dan seterusnya.</p></details>';
+  }
+  h+='<details data-det="opt"'+(DET.opt?' open':(others.length?'':' open'))+'><summary>Pengaturan salin dan tampilan</summary>';
+  if(nc>1||s.avg)h+='<label class="chk"><input type="checkbox" data-act="avg"'+(s.avg?' checked':'')+'> <span>Tampilkan rata-rata hasil katrol</span></label>';
+  h+='<label class="chk"><input type="checkbox" data-act="withlabel"'+(s.withLabel?' checked':'')+'> <span>Sertakan nama siswa dan judul kolom saat menyalin</span></label>';
+  h+='<div class="row" style="margin-top:10px"><label for="sep">Pemisah desimal saat disalin</label><select id="sep" data-act="sep"><option value=","'+(S.sep===','?' selected':'')+'>koma (1,5)</option><option value="."'+(S.sep==='.'?' selected':'')+'>titik (1.5)</option></select></div></details>';
+  h+='<details data-det="paste"'+(DET.paste?' open':'')+'><summary>Tempel beserta judul kolom</summary>';
+  h+='<p class="msg" style="margin-top:0">Untuk data Excel yang baris pertamanya berisi judul (Nama, PH1, UTS, dst). Ini mengganti isi tabel.</p>';
+  h+='<textarea id="paste" rows="5" placeholder="Nama\tPH1\tUTS"></textarea>';
+  h+='<div class="row" style="margin-top:8px"><button class="pri sm" data-act="applypaste">Terapkan tempelan</button><span class="msg" id="pmsg" style="margin:0"></span></div></details>';
+  h+='<details data-det="reset"'+(DET.reset?' open':'')+'><summary>Mulai dari awal</summary><button class="sm danger" data-act="reset">'+(S.arm==='reset'?'Yakin kosongkan semua?':'Kosongkan semua data')+'</button></details>';
+  h+='</div></div></div>';
+
+  document.getElementById('app').innerHTML=h;
+  recompute();updateSel();updHist();
+}
+var HIST={},EDIT=null;
+function say(t){var m=document.getElementById('cmsg');if(m)m.textContent=t;}
+function hist(){var s=sub();return HIST[s.id]||(HIST[s.id]={u:[],r:[]});}
+function snap(s){return JSON.stringify({rows:s.rows,cols:s.cols.map(function(c){return {id:c.id,name:c.name,cfg:c.cfg,custom:!!c.custom};})});}
+function restore(s,str){
+  var o=JSON.parse(str);
+  s.cols=o.cols.map(function(sc){var cur=s.cols.filter(function(c){return c.id===sc.id;})[0];return cur||{id:sc.id,name:sc.name,cfg:sc.cfg,custom:sc.custom};});
+  s.rows=o.rows;
+  if(!s.cols.some(function(c){return c.id===S.sel;}))S.sel=s.cols[0]?s.cols[0].id:'';
+}
+function updHist(){
+  var h=hist(),u=document.getElementById('undo'),r=document.getElementById('redo');
+  if(u)u.textContent='\u21b6 Undo'+(h.u.length?' ('+h.u.length+')':'');
+  if(r)r.textContent='Redo \u21b7'+(h.r.length?' ('+h.r.length+')':'');
+}
+function pushHist(){var s=sub(),h=hist();h.u.push(snap(s));if(h.u.length>100)h.u.shift();h.r=[];updHist();}
+function undo(){
+  var s=sub(),h=hist();
+  if(!h.u.length){say('Tidak ada yang bisa di-undo.');return;}
+  h.r.push(snap(s));restore(s,h.u.pop());EDIT=null;SEL=null;save();render();say('Undo: kembali ke kondisi sebelumnya.');
+}
+function redo(){
+  var s=sub(),h=hist();
+  if(!h.r.length){say('Tidak ada yang bisa di-redo.');return;}
+  h.u.push(snap(s));restore(s,h.r.pop());EDIT=null;SEL=null;save();render();say('Redo: perubahan diulang.');
+}
+function syncCfg(s,sc){if(sc.custom)return;s.cols.forEach(function(c){if(c!==sc&&!c.custom)c.cfg=cloneCfg(sc.cfg);});}
+function sharedCfg(s){var c=s.cols.filter(function(x){return !x.custom;})[0];if(c)return c.cfg;var sc=selCol(s);return sc?sc.cfg:null;}
+var RT=null;
+function resort(){
+  var s=sub();if(!s.sortBy)return;
+  computeAll();computeOrder();
+  var tb=document.querySelector('#app tbody');if(!tb)return;
+  var a=document.activeElement,pos=null;
+  try{if(a&&a.selectionStart!==undefined&&a.selectionStart!==null)pos=[a.selectionStart,a.selectionEnd];}catch(e){}
+  var trs={},cur=[];
+  tb.querySelectorAll('tr[data-i]').forEach(function(tr){trs[tr.getAttribute('data-i')]=tr;cur.push(+tr.getAttribute('data-i'));});
+  var changed=cur.join(',')!==ORDER.join(',');
+  ORDER.forEach(function(oi,p){
+    var tr=trs[oi];if(!tr)return;
+    if(changed)tb.appendChild(tr);
+    tr.querySelectorAll('td[data-p]').forEach(function(td){td.setAttribute('data-p',p);});
+    var rk=tr.querySelector('td.rk');if(rk)rk.textContent=RANK[p];
+  });
+  if(changed){
+    SEL=null;updateSel();
+    if(a&&document.activeElement!==a&&a.focus){a.focus();if(pos)try{a.setSelectionRange(pos[0],pos[1]);}catch(e){}}
+  }
+}
+function scheduleResort(ms){clearTimeout(RT);RT=setTimeout(resort,ms);}
+function copyText(text,okMsg){
+  var m=document.getElementById('cmsg'),fb=document.getElementById('fb');
+  function manual(){
+    fb.style.display='block';fb.value=text;fb.focus();fb.select();
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    m.textContent=ok?'Tersalin.':'Teks sudah dipilih di kotak bawah. Tekan Ctrl+C untuk menyalinnya.';
+  }
+  try{
+    navigator.clipboard.writeText(text).then(function(){fb.style.display='none';m.textContent=okMsg||'Tersalin. Tempel di Excel.';},manual);
+  }catch(e){manual();}
+}
+function buildCopy(s,cols){
+  var calcs=cols.map(function(c){return CALC[c.id];});
+  var lines=[];
+  if(s.withLabel){
+    var hd=['Nama'];cols.forEach(function(c){hd.push(c.name+' (katrol)');});if(s.avg&&cols.length===s.cols.length)hd.push('Rata-rata');
+    lines.push(hd.join('\t'));
+  }
+  s.rows.forEach(function(r,i){
+    var cells=[];if(s.withLabel)cells.push(r.n||('Siswa '+(i+1)));
+    cols.forEach(function(c){cells.push(fmt(CALC[c.id].out[i],+c.cfg.dec,S.sep));});
+    if(s.avg&&cols.length===s.cols.length)cells.push(fmt(avgOf(calcs,i),2,S.sep));
+    lines.push(cells.join('\t'));
+  });
+  return lines.join('\n');
+}
+function rect(){
+  if(!SEL)return null;
+  return {p1:Math.min(SEL.a.p,SEL.b.p),p2:Math.max(SEL.a.p,SEL.b.p),g1:Math.min(SEL.a.g,SEL.b.g),g2:Math.max(SEL.a.g,SEL.b.g)};
+}
+function cellEl(p,g){return document.querySelector('td[data-p="'+p+'"][data-g="'+g+'"]');}
+function cellText(td){if(!td)return '';var i=td.querySelector('input');return i?i.value:td.textContent;}
+function selText(){
+  var q=rect();if(!q)return '';var lines=[];
+  for(var p=q.p1;p<=q.p2;p++){var c=[];for(var g=q.g1;g<=q.g2;g++)c.push(cellText(cellEl(p,g)));lines.push(c.join('\t'));}
+  return lines.join('\n');
+}
+function updateSel(){
+  document.querySelectorAll('td.selc').forEach(function(t){t.classList.remove('selc');});
+  var q=rect(),bar=document.getElementById('selbar');
+  if(!q){if(bar)bar.style.display='none';return;}
+  var n=0;
+  for(var p=q.p1;p<=q.p2;p++)for(var g=q.g1;g<=q.g2;g++){var t=cellEl(p,g);if(t){t.classList.add('selc');n++;}}
+  if(bar){bar.style.display='flex';document.getElementById('selinfo').textContent='Blok '+(q.p2-q.p1+1)+' baris × '+(q.g2-q.g1+1)+' kolom';}
+}
+function parsePaste(text){
+  var lines=text.replace(/\r/g,'').split('\n').filter(function(l){return l.trim()!=='';});
+  if(!lines.length)return null;
+  var rows=lines.map(function(l){
+    if(l.indexOf('\t')>=0)return l.split('\t').map(function(x){return x.trim();});
+    if(l.indexOf(';')>=0)return l.split(';').map(function(x){return x.trim();});
+    var m=l.match(/^(.*?)\s+(-?[\d.,]+(?:\s+-?[\d.,]+)*)\s*$/);
+    if(m)return [m[1].trim()].concat(m[2].split(/\s+/));
+    return [l.trim()];
+  });
+  var header=null,first=rows[0];
+  var firstNums=first.slice(1).filter(function(x){return !isNaN(parseNum(x));}).length;
+  if(first.length>1&&firstNums===0&&isNaN(parseNum(first[0]))){header=first;rows=rows.slice(1);}
+  if(!rows.length)return null;
+  var hasNames=isNaN(parseNum(rows[0][0]));
+  var start=hasNames?1:0;
+  var n=0;rows.forEach(function(r){n=Math.max(n,r.length-start);});
+  if(n<1)return null;
+  return {rows:rows,header:header,hasNames:hasNames,start:start,n:n};
+}
+function pasteGrid(p0,c0,text){
+  pushHist();
+  var s=sub(),sc=selCol(s);
+  var lines=text.replace(/\r/g,'').split('\n');
+  while(lines.length&&lines[lines.length-1]==='')lines.pop();
+  lines.forEach(function(line,i){
+    var p=p0+i;
+    while(p>=ORDER.length){s.rows.push({n:'',v:{}});ORDER.push(s.rows.length-1);}
+    var r=s.rows[ORDER[p]];
+    line.split('\t').forEach(function(val,j){
+      var ci=c0+j;val=val.trim();
+      if(ci<-1)return;
+      if(ci===-1){r.n=val;return;}
+      while(ci>=s.cols.length)s.cols.push(newCol('Nilai '+(s.cols.length+1),sharedCfg(s)));
+      r.v[s.cols[ci].id]=val;
+    });
+  });
+  save();render();
+  var m=document.getElementById('cmsg');if(m)m.textContent='Tempelan masuk: '+lines.length+' baris.';
+}
+function colIdxOf(g){var f=info(g,sub());if(f.t==='n')return -1;if(f.t==='v')return sub().cols.length;return f.j;}
+var MD=null,NAVMODE=false;
+function tdOf(t){return t&&t.closest?t.closest('td[data-g]'):null;}
+document.addEventListener('mousedown',function(e){
+  NAVMODE=false;
+  var td=tdOf(e.target);if(!td)return;
+  var p=+td.getAttribute('data-p'),g=+td.getAttribute('data-g');
+  if(e.shiftKey&&SEL){SEL.b={p:p,g:g};updateSel();e.preventDefault();return;}
+  SEL=null;updateSel();MD={p:p,g:g,drag:false};
+});
+document.addEventListener('mousemove',function(e){
+  if(!MD)return;
+  var td=tdOf(e.target);if(!td)return;
+  var p=+td.getAttribute('data-p'),g=+td.getAttribute('data-g');
+  if(!MD.drag){
+    if(p===MD.p&&g===MD.g)return;
+    MD.drag=true;
+    if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+    document.body.classList.add('nosel');
+    var sl=window.getSelection?window.getSelection():null;if(sl&&sl.removeAllRanges)sl.removeAllRanges();
+    SEL={a:{p:MD.p,g:MD.g},b:{p:p,g:g}};
+  }else SEL.b={p:p,g:g};
+  updateSel();
+});
+document.addEventListener('mouseup',function(){MD=null;document.body.classList.remove('nosel');});
+
+function moveFocus(ta,dp,dg){
+  var td=tdOf(ta);if(!td)return false;
+  var s=sub(),p=+td.getAttribute('data-p'),g=+td.getAttribute('data-g');
+  var gs=[0];s.cols.forEach(function(c,j){gs.push(S.layout!=='pair'?1+j:1+2*j);});
+  gs.sort(function(a,b){return a-b;});
+  var gi=gs.indexOf(g);if(gi<0)return false;
+  var ng=gs[gi+dg];if(ng===undefined)return true;
+  var target=cellEl(p+dp,ng);if(!target)return true;
+  var inp=target.querySelector('input');if(!inp)return true;
+  NAVMODE=true;inp.focus();inp.select();return true;
+}
+function inField(){var a=document.activeElement;return a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.tagName==='SELECT');}
+document.addEventListener('copy',function(e){
+  var a=document.activeElement;
+  if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')&&a.selectionStart!==a.selectionEnd)return;
+  if(!SEL||!e.clipboardData)return;
+  e.clipboardData.setData('text/plain',selText());e.preventDefault();
+  var m=document.getElementById('cmsg');if(m)m.textContent='Blok tersalin. Tempel di Excel.';
+});
+document.addEventListener('focusout',function(e){if(EDIT===e.target)EDIT=null;});
+document.addEventListener('keydown',function(e){
+  var ta=e.target,act=ta&&ta.getAttribute?ta.getAttribute('data-act'):null;
+  if((act==='cell'||act==='name')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+    var k=e.key,dp=0,dg=0;
+    if(k==='Enter')dp=e.shiftKey?-1:1;
+    else if(k==='ArrowDown')dp=1;
+    else if(k==='ArrowUp')dp=-1;
+    else if(k==='ArrowRight'&&(NAVMODE||(ta.selectionStart===ta.value.length&&ta.selectionEnd===ta.value.length)))dg=1;
+    else if(k==='ArrowLeft'&&(NAVMODE||(ta.selectionStart===0&&ta.selectionEnd===0)))dg=-1;
+    if(dp||dg){e.preventDefault();moveFocus(ta,dp,dg);}
+    return;
+  }
+  if((e.ctrlKey||e.metaKey)&&!e.altKey){
+    var kk=(e.key||'').toLowerCase(),tt=e.target,ac=tt&&tt.getAttribute?tt.getAttribute('data-act'):null;
+    if((kk==='z'||kk==='y')&&(!tt||tt===document||tt===document.body||ac==='cell'||ac==='name')){
+      e.preventDefault();
+      if(kk==='y'||e.shiftKey)redo();else undo();
+      return;
+    }
+  }
+  if(!SEL||inField())return;
+  if(e.key==='Escape'){SEL=null;updateSel();}
+  else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();clearSel();}
+});
+function clearSel(){
+  var q=rect();if(!q)return;var s=sub();
+  pushHist();
+  for(var p=q.p1;p<=q.p2;p++){
+    var r=s.rows[ORDER[p]];if(!r)continue;
+    for(var g=q.g1;g<=q.g2;g++){
+      var f=info(g,s);
+      if(f.t==='n')r.n='';
+      else if(f.t==='a'){var c=s.cols[f.j];if(c)r.v[c.id]='';}
+    }
+  }
+  save();render();
+}
+document.addEventListener('paste',function(e){
+  var t=e.target;if(t&&t.id==='paste')return;
+  var cd=e.clipboardData||window.clipboardData;if(!cd)return;
+  var txt=cd.getData('text');
+  var multi=/[\t\n]/.test(txt.replace(/\r?\n$/,''));
+  var td=tdOf(t);
+  if(td&&t.tagName==='INPUT'){
+    if(!multi)return;
+    var ci=colIdxOf(+td.getAttribute('data-g'));
+    if(ci>=sub().cols.length)return;
+    e.preventDefault();pasteGrid(+td.getAttribute('data-p'),ci,txt);return;
+  }
+  if(!inField()&&SEL){
+    var q=rect(),c2=colIdxOf(q.g1);
+    if(c2>=sub().cols.length)return;
+    e.preventDefault();pasteGrid(q.p1,c2,txt);
+  }
+});
+document.addEventListener('click',function(e){
+  var el=e.target.closest('[data-act]');if(!el)return;
+  var a=el.getAttribute('data-act'),s=sub(),sc=selCol(s);
+  if(el.tagName==='INPUT'||el.tagName==='SELECT'||el.tagName==='TEXTAREA')return;
+  if(a==='tab'){S.active=el.getAttribute('data-id');S.arm='';SEL=null;var ns=sub();S.sel=ns.cols[0]?ns.cols[0].id:'';save();render();return;}
+  if(a==='dupsub'){
+    var dcols=s.cols.map(function(c){return {id:uid(),name:c.name,cfg:cloneCfg(c.cfg),custom:!!c.custom};});
+    var dn={id:uid(),name:s.name+' (salinan)',cols:dcols,rows:s.rows.map(function(r){return {n:r.n,v:{}};}),avg:s.avg,withLabel:s.withLabel,sortBy:s.sortBy};
+    S.subs.splice(S.subs.indexOf(s)+1,0,dn);S.active=dn.id;S.sel=dcols[0]?dcols[0].id:'';SEL=null;save();render();
+    say('Sheet disalin dari '+s.name+': aturan, kolom, dan nama siswa ikut, nilai kosong. Ganti nama mapel di kotak paling atas.');return;
+  }
+  if(a==='addtab'){var n=newSub('Mapel '+(S.subs.length+1),['Nilai 1'],s.rows.length);S.subs.push(n);S.active=n.id;S.sel=n.cols[0].id;SEL=null;save();render();return;}
+  if(a==='sel'){S.sel=el.getAttribute('data-c');render();return;}
+  if(a==='undo'){undo();return;}
+  if(a==='redo'){redo();return;}
+  if(a==='layout'){S.layout=el.getAttribute('data-v');SEL=null;save();render();return;}
+  if(a==='setrows'){
+    var want=parseInt(document.getElementById('nrows').value,10),cm=document.getElementById('cmsg');
+    if(isNaN(want)||want<1||want>300){cm.textContent='Isi jumlah siswa antara 1 sampai 300.';return;}
+    if(want<s.rows.length){
+      for(var q=want;q<s.rows.length;q++){
+        var rr=s.rows[q];
+        if(rr.n||Object.keys(rr.v).some(function(k){return rr.v[k];})){cm.textContent='Baris ke-'+(q+1)+' sudah berisi data. Hapus isinya dulu atau pakai tombol × di baris itu.';return;}
+      }
+      pushHist();s.rows.length=want;
+    }else{pushHist();while(s.rows.length<want)s.rows.push({n:'',v:{}});}
+    SEL=null;save();render();document.getElementById('cmsg').textContent='Jumlah siswa: '+want+'. Tempel dari Excel ke sel nama paling atas.';return;
+  }
+  if(a==='sort'){s.sortBy=el.getAttribute('data-v');SEL=null;save();render();return;}
+  if(a==='addrow'){pushHist();s.rows.push({n:'',v:{}});save();render();return;}
+  if(a==='addrows'){pushHist();for(var i=0;i<5;i++)s.rows.push({n:'',v:{}});save();render();return;}
+  if(a==='delrow'){pushHist();s.rows.splice(+el.getAttribute('data-r'),1);SEL=null;save();render();return;}
+  if(a==='addcol'){pushHist();var c=newCol('Nilai '+(s.cols.length+1),sharedCfg(s));s.cols.push(c);S.sel=c.id;save();render();return;}
+  if(a==='tieradd'){
+    var T=sc.cfg.tiers,L=T[T.length-1],nt={from:'',to:'',min:'',max:''};
+    if(L){
+      var lf=parseInt(L.from,10),lt=parseInt(L.to,10);
+      if(isNaN(lt)&&!isNaN(lf)){lt=lf+4;L.to=String(lt);}
+      if(!isNaN(lt))nt.from=String(lt+1);
+      var lmin=parseNum(L.min),lmax=parseNum(L.max);
+      if(!isNaN(lmin)){var w=(!isNaN(lmax)&&lmax>lmin)?lmax-lmin:4,mx=lmin-1;nt.max=fmtN(mx);nt.min=fmtN(Math.max(0,mx-w));}
+    }else nt.from='1';
+    T.push(nt);syncCfg(s,sc);save();render();return;
+  }
+  if(a==='tierdel'){
+    var T2=sc.cfg.tiers,di=+el.getAttribute('data-i');T2.splice(di,1);
+    if(T2.length){
+      if(di===0)T2[0].from='1';
+      else if(di<T2.length){var pt=parseInt(T2[di-1].to,10);if(!isNaN(pt))T2[di].from=String(pt+1);}
+      else T2[T2.length-1].to='';
+    }
+    syncCfg(s,sc);save();render();return;
+  }
+  if(a==='delcolid'){
+    var cid=el.getAttribute('data-c'),has=s.rows.some(function(r){return r.v[cid];});
+    if(has&&S.arm!=='col:'+cid){S.arm='col:'+cid;render();setTimeout(function(){if(S.arm==='col:'+cid){S.arm='';render();}},3000);return;}
+    S.arm='';SEL=null;
+    if(s.cols.length>1){pushHist();s.cols=s.cols.filter(function(x){return x.id!==cid;});if(!s.cols.some(function(x){return x.id===S.sel;}))S.sel=s.cols[0].id;}
+    save();render();say('Kolom dihapus. Klik Undo kalau salah.');return;
+  }
+  if(a==='applyall'){s.cols.forEach(function(c){if(c!==sc)c.cfg=cloneCfg(sc.cfg);c.custom=false;});save();render();document.getElementById('chk').textContent='Semua kolom disamakan dengan kolom ini.';return;}
+  if(a==='follow'){
+    var src=S.subs.filter(function(x){return x.id===FOLLOW;})[0];if(!src||!src.cols.length)return;
+    s.cols.forEach(function(c,i){var sc2=src.cols[Math.min(i,src.cols.length-1)];c.cfg=cloneCfg(sc2.cfg);c.custom=!!sc2.custom;});
+    var note='Aturan mengikuti mapel '+src.name+'.';
+    if(FOLLOWNAMES){
+      var hasData=s.rows.some(function(r){return r.n||Object.keys(r.v).some(function(k){return r.v[k];});});
+      if(hasData)note+=' Nama siswa tidak disalin karena sheet ini sudah berisi data. Kosongkan dulu kalau mau menyalin.';
+      else{pushHist();s.rows=src.rows.map(function(r){return {n:r.n,v:{}};});note+=' Nama dan jumlah siswa ('+s.rows.length+') ikut disalin.';}
+    }
+    save();render();document.getElementById('rmsg').textContent=note;return;
+  }
+  if(a==='rulesall'){
+    S.subs.forEach(function(x){if(x===s)return;x.cols.forEach(function(c,i){var sc2=s.cols[Math.min(i,s.cols.length-1)];c.cfg=cloneCfg(sc2.cfg);c.custom=!!sc2.custom;});});
+    save();render();document.getElementById('rmsg').textContent='Aturan mapel ini dipakai ke semua mapel lain.';return;
+  }
+  if(a==='copycol'){copyText(buildCopy(s,[sc]));return;}
+  if(a==='copycolid'){var cc=s.cols.filter(function(x){return x.id===el.getAttribute('data-c');})[0];if(cc)copyText(buildCopy(s,[cc]),'Kolom '+cc.name+' tersalin.');return;}
+  if(a==='copyall'){copyText(buildCopy(s,s.cols));return;}
+  if(a==='copysel'){copyText(selText(),'Blok tersalin. Tempel di Excel.');return;}
+  if(a==='clearsel'){clearSel();return;}
+  if(a==='deltab'||a==='delcol'||a==='reset'){
+    var k=a==='deltab'?'tab':a==='delcol'?'col':'reset';
+    if(S.arm!==k){S.arm=k;render();setTimeout(function(){if(S.arm===k){S.arm='';render();}},3000);return;}
+    S.arm='';SEL=null;
+    if(k==='tab'){if(S.subs.length>1){S.subs=S.subs.filter(function(x){return x.id!==s.id;});S.active=S.subs[0].id;S.sel=S.subs[0].cols[0]?S.subs[0].cols[0].id:'';}}
+    else if(k==='col'){if(s.cols.length>1){pushHist();s.cols=s.cols.filter(function(x){return x.id!==sc.id;});S.sel=s.cols[0].id;}}
+    else{S=initState();}
+    save();render();return;
+  }
+  if(a==='applypaste'){
+    var p=parsePaste(document.getElementById('paste').value),pm=document.getElementById('pmsg');
+    if(!p){pm.textContent='Tempelan kosong atau tidak terbaca.';return;}
+    var tpl=null,cols=[];
+    for(var j=0;j<p.n;j++){
+      var nm=p.header&&p.header[p.start+j]?p.header[p.start+j]:(s.cols[j]?s.cols[j].name:'Nilai '+(j+1));
+      var oc=s.cols[j];
+      cols.push({id:oc?oc.id:uid(),name:nm,cfg:oc?oc.cfg:cloneCfg(sharedCfg(s)||defCfg()),custom:oc?!!oc.custom:false});
+    }
+    pushHist();
+    s.cols=cols;
+    s.rows=p.rows.map(function(r){var o={n:p.hasNames?r[0]:'',v:{}};cols.forEach(function(c,j){o.v[c.id]=r[p.start+j]||'';});return o;});
+    S.sel=cols[0].id;SEL=null;save();render();return;
+  }
+});
+function setTierInput(i,k,val){var e=document.querySelector('input[data-act="tier"][data-k="'+k+'"][data-i="'+i+'"]');if(e)e.value=val;}
+function chainTier(T,i,k,old,v){
+  if(k==='to'){
+    if(!/^\d+$/.test(String(v).trim()))return;
+    for(var j=i;j<T.length-1;j++){
+      var c=parseInt(T[j].to,10),nx=T[j+1];if(isNaN(c))break;
+      var o=TSPAN&&TSPAN[j+1]?TSPAN[j+1]:{f:parseInt(nx.from,10),t:parseInt(nx.to,10)};
+      nx.from=String(c+1);setTierInput(j+1,'from',nx.from);
+      var curTo=parseInt(nx.to,10);
+      if(!isNaN(curTo)&&curTo<c+1){var span=(isNaN(o.f)||isNaN(o.t))?4:Math.max(0,o.t-o.f);nx.to=String(c+1+span);setTierInput(j+1,'to',nx.to);}
+      else break;
+    }
+  }else if(k==='min'){
+    var nx2=T[i+1];if(!nx2)return;
+    var nn=parseNum(v),on=parseNum(old);
+    if(!isNaN(nn)&&(String(nx2.max).trim()===''||(!isNaN(on)&&parseNum(nx2.max)===on-1))){nx2.max=fmtN(nn-1);setTierInput(i+1,'max',nx2.max);}
+  }
+}
+document.addEventListener('focusin',function(e){
+  var el=e.target,a=el.getAttribute&&el.getAttribute('data-act');
+  if(a==='tier'){var tt=sc0().cfg.tiers;TSPAN=tt.map(function(x){return {f:parseInt(x.from,10),t:parseInt(x.to,10)};});}
+  else if(a==='colname'){
+    var cid=el.getAttribute('data-c');
+    if(S.sel!==cid){S.sel=cid;render();var ne=document.querySelector('input[data-act="colname"][data-c="'+cid+'"]');if(ne){ne.focus();ne.select();}}
+  }
+});
+function sc0(){return selCol(sub());}
+document.addEventListener('toggle',function(e){var k=e.target.getAttribute&&e.target.getAttribute('data-det');if(k)DET[k]=e.target.open;},true);
+document.addEventListener('input',function(e){
+  var el=e.target,a=el.getAttribute('data-act');if(!a)return;
+  NAVMODE=false;
+  var s=sub(),sc=selCol(s),v=el.value;
+  if((a==='cell'||a==='name')&&EDIT!==el){pushHist();EDIT=el;}
+  if(a==='cell'){s.rows[+el.getAttribute('data-r')].v[el.getAttribute('data-c')]=v;}
+  else if(a==='name'){s.rows[+el.getAttribute('data-r')].n=v;}
+  else if(a==='subname'){s.name=v;var t=document.querySelector('.tab .on');if(t)t.textContent=v;}
+  else if(a==='colname'){var cc2=s.cols.filter(function(c){return c.id===el.getAttribute('data-c');})[0];if(cc2){cc2.name=v;var kh=document.getElementById('k_'+cc2.id);if(kh)kh.textContent=rl(cc2);}}
+  else if(a==='cmin'){sc.cfg.min=v;}
+  else if(a==='cmax'){sc.cfg.max=v;}
+  else if(a==='tier'){var ti=+el.getAttribute('data-i'),tk=el.getAttribute('data-k'),TT=sc.cfg.tiers,old=TT[ti][tk];TT[ti][tk]=v;chainTier(TT,ti,tk,old,v);}
+  else return;
+  if(a==='cmin'||a==='cmax'||a==='tier')syncCfg(s,sc);
+  save();recompute();
+  if(s.sortBy)scheduleResort(600);
+});
+document.addEventListener('change',function(e){
+  var el=e.target,a=el.getAttribute('data-act');if(!a)return;
+  var s=sub(),sc=selCol(s);
+  if(a==='followsel'){FOLLOW=el.value;return;}
+  if(a==='follownames'){FOLLOWNAMES=el.checked;return;}
+  if(a==='cell'||a==='name'){EDIT=null;if(s.sortBy){clearTimeout(RT);resort();}return;}
+  if(a==='custom'){
+    sc.custom=el.checked;
+    if(!sc.custom){var ref=s.cols.filter(function(c){return c!==sc&&!c.custom;})[0];if(ref)sc.cfg=cloneCfg(ref.cfg);}
+    save();render();return;
+  }
+  if(a==='mode'){sc.cfg.mode=el.value;}
+  else if(a==='dec'){sc.cfg.dec=+el.value;}
+  else if(a==='nodown'){sc.cfg.noDown=el.checked;}
+  else if(a==='avg'){s.avg=el.checked;}
+  else if(a==='withlabel'){s.withLabel=el.checked;}
+  else if(a==='sep'){S.sep=el.value;}
+  else return;
+  if(a==='mode'||a==='dec'||a==='nodown')syncCfg(s,sc);
+  save();render();
+});
+var AUTH_URL='https://script.google.com/macros/s/AKfycbwsw6JzSE2FRS-_gMyp9Lolt6MfMZGGhnYl3oleZ2LvHCWvOXvjCY1orfURdIcG0pc/exec';
+var AKEY='katrol-auth-v1';
+function normEmail(s){return String(s||'').trim().toLowerCase();}
+function cekEmail(email){
+  var ctl=(typeof AbortController!=='undefined')?new AbortController():null;
+  var to=setTimeout(function(){if(ctl)ctl.abort();},15000);
+  return fetch(AUTH_URL+'?aksi=cek&email='+encodeURIComponent(email),ctl?{signal:ctl.signal}:{}).then(function(r){clearTimeout(to);return r.json();});
+}
+function getAuth(){try{var a=JSON.parse(localStorage.getItem(AKEY)||'null');return a&&a.e?a:null;}catch(e){return null;}}
+function setAuth(e){try{localStorage.setItem(AKEY,JSON.stringify({e:e,t:Date.now()}));}catch(x){}}
+function clearAuth(){try{localStorage.removeItem(AKEY);}catch(x){}}
+function showLogin(msg,kind,prefill){
+  document.body.classList.add('locked');
+  var who=document.getElementById('who');if(who)who.innerHTML='';
+  document.getElementById('app').innerHTML='<div class="card login"><h2>Masuk</h2><p class="msg" style="margin:4px 0 12px">Masukkan email yang kamu pakai saat membeli di Lynk.</p><form id="lf"><label for="lemail">Email pembelian</label><input type="text" id="lemail" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="nama@email.com" value="'+esc(prefill||'')+'"><button class="pri" id="lbtn" type="submit">Masuk</button></form><div id="lmsg" class="badge '+(kind||'')+'">'+esc(msg||'')+'</div></div>';
+  document.getElementById('lf').addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var em=normEmail(document.getElementById('lemail').value);
+    var m=document.getElementById('lmsg'),b=document.getElementById('lbtn');
+    if(!/^\S+@\S+\.\S+$/.test(em)){m.className='badge er';m.textContent='Format email belum benar.';return;}
+    b.disabled=true;m.className='badge';m.textContent='Memeriksa...';
+    cekEmail(em).then(function(j){
+      if(j&&j.ok===true){setAuth(em);enterApp();}
+      else{b.disabled=false;m.className='badge er';m.textContent='Email ini belum terdaftar. Pastikan sama dengan email saat membeli. Kalau baru bayar, tunggu semenit lalu coba lagi.';}
+    }).catch(function(){b.disabled=false;m.className='badge er';m.textContent='Tidak bisa terhubung. Periksa internet, lalu coba lagi.';});
+  });
+  var inp=document.getElementById('lemail');if(inp)inp.focus();
+}
+function enterApp(){
+  document.body.classList.remove('locked');
+  render();
+  var a=getAuth(),who=document.getElementById('who');
+  if(who&&a)who.innerHTML='Masuk sebagai '+esc(a.e)+' \u00b7 <button class="ghost sm" id="logout" type="button">Keluar</button>';
+}
+document.addEventListener('click',function(e){if(e.target&&e.target.id==='logout'){clearAuth();showLogin('');}});
+(function(){
+  var a=getAuth();
+  if(!a){showLogin('');return;}
+  enterApp();
+  cekEmail(a.e).then(function(j){if(j&&j.ok===false){clearAuth();showLogin('Akses untuk email ini tidak ditemukan lagi.','er',a.e);}}).catch(function(){});
+})();
+</script>
+</body>
+</html>
