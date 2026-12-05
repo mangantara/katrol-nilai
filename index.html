@@ -9,7 +9,7 @@
 @media(prefers-color-scheme:dark){:root{--bg:#16181d;--card:#21242b;--tx:#eceef2;--tx2:#a0a6b2;--bd:#343843;--bd2:#4b5160;--ac:#7aa7f5;--acbg:#1d3358;--ok:#7fd49c;--okbg:#17361f;--er:#f4a29b;--erbg:#4a1b17;--hd:#2a2e37;--sh:none}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:1640px;margin:0 auto;padding:18px 24px 40px}
+.wrap{max-width:none;margin:0 auto;padding:18px 24px 40px}
 h1{font-size:23px;font-weight:700;margin:0 0 2px;letter-spacing:-.01em}
 .sub{color:var(--tx2);font-size:14px;margin:0 0 10px}
 .steps{display:flex;gap:22px;flex-wrap:wrap;color:var(--tx2);font-size:13.5px;margin:0 0 14px}
@@ -59,7 +59,12 @@ th.rs{color:var(--ok);background:var(--okbg)}
 td input{width:100%;border:0!important;border-radius:0!important;background:transparent!important;padding:10px 10px!important;font-size:14px;outline:0!important}
 td input:focus{background:var(--acbg)!important;box-shadow:inset 0 0 0 2px var(--ac)}
 td input.c{text-align:right}
-td.res{text-align:right;padding:10px 10px;font-weight:600;color:var(--ok)}
+td.res{text-align:right;padding:10px 12px;font-weight:600;color:var(--ok)}
+td.res[data-d]::before{content:attr(data-d);display:inline-block;min-width:34px;margin-right:8px;padding:1px 6px;border-radius:6px;font-size:11.5px;font-weight:600;text-align:center;background:var(--okbg);color:var(--ok)}
+td.res[data-d="0"]::before,td.res[data-d="±0"]::before{background:var(--hd);color:var(--tx2)}
+td.res.dn[data-d]::before{background:var(--erbg);color:var(--er)}
+.main.wide{grid-template-columns:minmax(0,1fr)}
+.main.wide .side{display:none}
 td.del{text-align:center}
 td.del button{border-color:transparent;background:transparent;color:var(--tx2);padding:3px 9px;font-size:16px}
 td.del button:hover{background:var(--erbg);color:var(--er)}
@@ -71,7 +76,7 @@ td.del button:hover{background:var(--erbg);color:var(--er)}
 .tab button{border-radius:999px;padding:7px 18px;white-space:nowrap}
 .tab button.on{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:600}
 .tab button.add{border-style:dashed;color:var(--tx2)}
-.main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:16px;align-items:start}
 .side{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding-right:2px}
 @media(max-width:1100px){.main{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none}}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -300,7 +305,13 @@ function recompute(){
   s.rows.forEach(function(r,i){
     s.cols.forEach(function(c){
       var el=document.getElementById('r_'+i+'_'+c.id);
-      if(el)el.textContent=fmt(CALC[c.id].out[i],+c.cfg.dec,S.sep);
+      if(el){
+        var ov=CALC[c.id].vals[i],nv=CALC[c.id].out[i];
+        el.textContent=fmt(nv,+c.cfg.dec,S.sep);
+        el.classList.remove('dn');
+        if(isNaN(ov)||isNaN(nv))el.removeAttribute('data-d');
+        else{var d=roundTo(nv-ov,+c.cfg.dec);el.setAttribute('data-d',d>0?'+'+fmt(d,+c.cfg.dec,S.sep):(d<0?'−'+fmt(-d,+c.cfg.dec,S.sep):'±0'));if(d<0)el.classList.add('dn');}
+      }
     });
     var ae=document.getElementById('a_'+i);
     if(ae)ae.textContent=fmt(avgOf(calcs,i),2,S.sep);
@@ -360,14 +371,15 @@ function render(){
   S.subs.forEach(function(x){h+='<button class="'+(x.id===S.active?'on':'')+'" data-act="tab" data-id="'+x.id+'">'+esc(x.name||'Tanpa nama')+'</button>';});
   h+='<button class="add" data-act="addtab" aria-label="Tambah mapel">+ Mapel baru</button></div>';
 
-  h+='<div class="main"><div class="left">';
+  h+='<div class="main'+(S.wide?' wide':'')+'"><div class="left">';
   h+='<div class="card"><div class="row"><label for="subname">Nama mapel</label><input type="text" id="subname" data-act="subname" value="'+esc(s.name)+'" style="flex:1;min-width:160px;font-weight:600" aria-label="Nama mapel">';
   h+='<button class="sm" data-act="dupsub" title="Buat mapel baru dengan aturan, kolom, dan nama siswa yang sama (nilai kosong)">Duplikat mapel</button><button class="sm danger" data-act="deltab">'+(S.arm==='tab'?'Yakin hapus?':'Hapus mapel')+'</button></div></div>';
 
   h+='<div class="card">';
   h+='<div class="bar"><div class="grp"><button class="sm" id="undo" data-act="undo">↶ Undo</button><button class="sm" id="redo" data-act="redo">Redo ↷</button></div>';
   h+='<div class="grp"><label for="nrows">Jumlah siswa</label><input type="text" inputmode="numeric" id="nrows" value="'+s.rows.length+'" style="width:64px"><button class="sm" data-act="setrows">Atur</button><button class="sm" data-act="addrow">+ 1 siswa</button></div>';
-  h+='<div class="grp"><button class="sm" data-act="addcol">+ Kolom nilai</button></div></div>';
+  h+='<div class="grp"><button class="sm" data-act="addcol">+ Kolom nilai</button></div>';
+  h+='<div class="grp" style="margin-left:auto"><button class="sm" data-act="wide" title="Sembunyikan atau tampilkan panel Aturan katrol supaya tabel lebih lebar">'+(S.wide?'Tampilkan aturan katrol':'Sembunyikan aturan katrol ⇥')+'</button></div></div>';
   h+='<div class="bar"><div class="grp"><span class="h">Urutkan</span><div class="seg">';
   h+='<button class="chip'+(!s.sortBy?' on':'')+'" data-act="sort" data-v="">Sesuai input</button>';
   h+='<button class="chip'+(s.sortBy==='sel'?' on':'')+'" data-act="sort" data-v="sel">'+(nc>1?'Peringkat '+esc(sc?sc.name:''):'Peringkat')+'</button>';
@@ -380,7 +392,7 @@ function render(){
   }
   h+='</div>';
 
-  var wA=120,wR=170,wV=110,wNm=280,wRk=48,wDel=46,tw=wNm+wDel+(s.sortBy?wRk:0)+(s.avg?wV:0)+nc*(wA+wR);
+  var wA=90,wR=170,wV=100,wNm=240,wRk=48,wDel=46,tw=wNm+wDel+(s.sortBy?wRk:0)+(s.avg?wV:0)+nc*(wA+wR);
   h+='<div class="tw"><table style="width:'+tw+'px"><colgroup>'+(s.sortBy?'<col style="width:'+wRk+'px">':'')+'<col style="width:'+wNm+'px">';
   var cgA='<col style="width:'+wA+'px">',cgR='<col style="width:'+wR+'px">';
   if(grp){for(var q1=0;q1<nc;q1++)h+=cgA;for(var q2=0;q2<nc;q2++)h+=cgR;}
@@ -731,6 +743,7 @@ document.addEventListener('click',function(e){
   }
   if(a==='addtab'){var n=newSub('Mapel '+(S.subs.length+1),['Nilai 1'],s.rows.length);S.subs.push(n);S.active=n.id;S.sel=n.cols[0].id;SEL=null;save();render();return;}
   if(a==='sel'){S.sel=el.getAttribute('data-c');render();return;}
+  if(a==='wide'){S.wide=!S.wide;save();render();return;}
   if(a==='undo'){undo();return;}
   if(a==='redo'){redo();return;}
   if(a==='layout'){S.layout=el.getAttribute('data-v');SEL=null;save();render();return;}
