@@ -60,9 +60,12 @@ td input{width:100%;border:0!important;border-radius:0!important;background:tran
 td input:focus{background:var(--acbg)!important;box-shadow:inset 0 0 0 2px var(--ac)}
 td input.c{text-align:right}
 td.res{text-align:right;padding:10px 12px;font-weight:600;color:var(--ok)}
-td.res[data-d]::before{content:attr(data-d);display:inline-block;min-width:34px;margin-right:8px;padding:1px 6px;border-radius:6px;font-size:11.5px;font-weight:600;text-align:center;background:var(--okbg);color:var(--ok)}
+td.res[data-d]::before{display:none;content:attr(data-d);min-width:34px;margin-right:8px;padding:1px 6px;border-radius:6px;font-size:11.5px;font-weight:600;text-align:center;background:var(--okbg);color:var(--ok)}
 td.res[data-d="0"]::before,td.res[data-d="±0"]::before{background:var(--hd);color:var(--tx2)}
 td.res.dn[data-d]::before{background:var(--erbg);color:var(--er)}
+.main.diff td.res[data-d]::before{display:inline-block}
+.chk.inl{margin-top:0;align-items:center;font-size:13.5px;cursor:pointer}
+.chk.inl input{margin-top:0}
 .main.wide{grid-template-columns:minmax(0,1fr)}
 .main.wide .side{display:none}
 td.del{text-align:center}
@@ -371,7 +374,7 @@ function render(){
   S.subs.forEach(function(x){h+='<button class="'+(x.id===S.active?'on':'')+'" data-act="tab" data-id="'+x.id+'">'+esc(x.name||'Tanpa nama')+'</button>';});
   h+='<button class="add" data-act="addtab" aria-label="Tambah mapel">+ Mapel baru</button></div>';
 
-  h+='<div class="main'+(S.wide?' wide':'')+'"><div class="left">';
+  h+='<div class="main'+(S.wide?' wide':'')+(S.showDiff?' diff':'')+'"><div class="left">';
   h+='<div class="card"><div class="row"><label for="subname">Nama mapel</label><input type="text" id="subname" data-act="subname" value="'+esc(s.name)+'" style="flex:1;min-width:160px;font-weight:600" aria-label="Nama mapel">';
   h+='<button class="sm" data-act="dupsub" title="Buat mapel baru dengan aturan, kolom, dan nama siswa yang sama (nilai kosong)">Duplikat mapel</button><button class="sm danger" data-act="deltab">'+(S.arm==='tab'?'Yakin hapus?':'Hapus mapel')+'</button></div></div>';
 
@@ -379,7 +382,8 @@ function render(){
   h+='<div class="bar"><div class="grp"><button class="sm" id="undo" data-act="undo">↶ Undo</button><button class="sm" id="redo" data-act="redo">Redo ↷</button></div>';
   h+='<div class="grp"><label for="nrows">Jumlah siswa</label><input type="text" inputmode="numeric" id="nrows" value="'+s.rows.length+'" style="width:64px"><button class="sm" data-act="setrows">Atur</button><button class="sm" data-act="addrow">+ 1 siswa</button></div>';
   h+='<div class="grp"><button class="sm" data-act="addcol">+ Kolom nilai</button></div>';
-  h+='<div class="grp" style="margin-left:auto"><button class="sm" data-act="wide" title="Sembunyikan atau tampilkan panel Aturan katrol supaya tabel lebih lebar">'+(S.wide?'Tampilkan aturan katrol':'Sembunyikan aturan katrol ⇥')+'</button></div></div>';
+  h+='<div class="grp" style="margin-left:auto"><label class="chk inl" style="margin-right:8px"><input type="checkbox" data-act="showdiff"'+(S.showDiff?' checked':'')+'> <span>Tampilkan perubahan nilai</span></label>';
+  h+='<button class="sm" data-act="wide" title="Sembunyikan atau tampilkan panel Aturan katrol supaya tabel lebih lebar">'+(S.wide?'Tampilkan aturan katrol':'Sembunyikan aturan katrol ⇥')+'</button></div></div>';
   h+='<div class="bar"><div class="grp"><span class="h">Urutkan</span><div class="seg">';
   h+='<button class="chip'+(!s.sortBy?' on':'')+'" data-act="sort" data-v="">Sesuai input</button>';
   h+='<button class="chip'+(s.sortBy==='sel'?' on':'')+'" data-act="sort" data-v="sel">'+(nc>1?'Peringkat '+esc(sc?sc.name:''):'Peringkat')+'</button>';
@@ -900,6 +904,7 @@ document.addEventListener('change',function(e){
   else if(a==='avg'){s.avg=el.checked;}
   else if(a==='withlabel'){s.withLabel=el.checked;}
   else if(a==='sep'){S.sep=el.value;}
+  else if(a==='showdiff'){S.showDiff=el.checked;var mn=document.querySelector('.main');if(mn)mn.classList.toggle('diff',el.checked);save();return;}
   else return;
   if(a==='mode'||a==='dec'||a==='nodown')syncCfg(s,sc);
   save();render();
