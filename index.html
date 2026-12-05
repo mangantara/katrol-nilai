@@ -77,6 +77,18 @@ td.del button:hover{background:var(--erbg);color:var(--er)}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .fld label{display:block;margin-bottom:3px}
 .fld input,.fld select{width:100%}
+.tipbox{margin-top:12px;margin-bottom:10px;font-size:13px;background:var(--acbg);color:var(--tx);border-radius:9px;padding:8px 11px}
+.tierc{border:1px solid var(--bd);border-left:4px solid var(--ac);border-radius:10px;padding:8px 10px 9px;margin-bottom:8px}
+.tierc.bad{border-left-color:var(--er)}
+.tierh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.tiern{font-weight:650;font-size:13.5px}
+.tierl{display:grid;grid-template-columns:72px minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:center;margin-bottom:6px}
+.tierl input{width:100%;text-align:center}
+.tlab{font-size:13px;color:var(--tx2)}
+.tsd{font-size:12.5px;color:var(--tx2)}
+.tiers{font-size:12.5px;color:var(--tx2);line-height:1.45}
+.tiers b{color:var(--ok);font-weight:650}
+.tiers.er{color:var(--er)}
 .tier{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 32px;gap:6px;margin-bottom:6px;align-items:center}
 .tier input{width:100%;text-align:center}
 .tier.hd{margin-bottom:3px;text-align:center}
@@ -94,6 +106,13 @@ tfoot td{padding:8px 6px;border-bottom:0;text-align:right;border-top:1px solid v
 tfoot td.nm{background:var(--card)}
 .chip{font-size:13px}
 #selbar{display:none;margin-top:10px;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;background:var(--acbg);color:var(--ac);border-radius:9px;padding:7px 11px}
+.rsh{display:flex;align-items:center;gap:6px;justify-content:flex-end}
+.rsl{overflow:hidden;text-overflow:ellipsis}
+.rsgw{display:flex;align-items:center;justify-content:center;gap:6px 10px;flex-wrap:wrap;white-space:normal}
+.rsb{display:inline-flex;gap:6px;flex-wrap:wrap;justify-content:center}
+button.cp{padding:2px 9px;font-size:12px;font-weight:600;border-radius:7px;border-color:var(--ok);color:var(--ok);background:var(--card);line-height:1.5}
+button.cp:hover{background:var(--ok);color:#fff}
+th.rsg{padding:6px 8px}
 .copyrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
 .login{max-width:440px;margin:28px auto}
 .login input[type=text]{width:100%;margin:4px 0 12px}
@@ -179,7 +198,7 @@ if(typeof module!=='undefined') module.exports={parseNum:parseNum,roundTo:roundT
 var KEY='katrol-v2';
 function uid(){return Math.random().toString(36).slice(2,8);}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-function defCfg(){return {mode:'range',min:'85',max:'95',tiers:[{from:'1',to:'5',min:'93',max:'95'},{from:'6',to:'15',min:'90',max:'92'},{from:'16',to:'',min:'85',max:'89'}],noDown:true,dec:1};}
+function defCfg(){return {mode:'range',min:'85',max:'95',tiers:[{from:'1',to:'5',min:'93',max:'95'},{from:'6',to:'15',min:'90',max:'92'},{from:'16',to:'',min:'85',max:'89'}],noDown:false,dec:1};}
 function cloneCfg(c){return JSON.parse(JSON.stringify(c));}
 function newCol(name,cfg){return {id:uid(),name:name,cfg:cfg?cloneCfg(cfg):defCfg(),custom:false};}
 function newSub(name,colNames,nRows){
@@ -187,22 +206,32 @@ function newSub(name,colNames,nRows){
   var rows=[];for(var i=0;i<nRows;i++)rows.push({n:'',v:{}});
   return {id:uid(),name:name,cols:cols,rows:rows,avg:false,withLabel:false,sortBy:''};
 }
+var DEF_SUBS=['Matematika','Pancasila','B. Indonesia','PJOK','Seni Budaya','IPAS','B. Bali','B. Inggris','Agama'];
 function initState(){
-  var s1=newSub('Matematika',['Nilai 1'],5);
-  return {v:3,subs:[s1],active:s1.id,sel:s1.cols[0].id,sep:',',arm:'',layout:'group'};
+  var subs=DEF_SUBS.map(function(n){return newSub(n,['Nilai 1'],5);});
+  return {v:4,subs:subs,active:subs[0].id,sel:subs[0].cols[0].id,sep:',',arm:'',layout:'group'};
 }
 var S=null;
 try{var raw=localStorage.getItem(KEY)||localStorage.getItem('katrol-v1');if(raw)S=JSON.parse(raw);}catch(e){S=null;}
 if(!S||!S.subs||!S.subs.length)S=initState();
 S.arm='';
 S.subs.forEach(function(x){if(x.sortBy===undefined)x.sortBy='';});
-if(S.v!==3){
+if(!(S.v>=3)){
   var DEF=['Matematika','B. Indonesia','IPAS','PPKn','B. Bali','B. Inggris'];
   var emptySub=function(x){return x.rows.every(function(r){return !r.n&&Object.keys(r.v).every(function(k){return !r.v[k];});});};
   var keep=S.subs.filter(function(x){return !(DEF.indexOf(x.name)>=0&&emptySub(x));});
   if(!keep.length)keep=[S.subs[0]];
   S.subs=keep;S.v=3;S.layout='group';
   if(!S.subs.some(function(x){return x.id===S.active;}))S.active=S.subs[0].id;
+}
+if(S.v===3){
+  S.subs.forEach(function(x){if(/^seni rupa$/i.test(String(x.name).trim()))x.name='Seni Budaya';});
+  var only=S.subs.length===1&&S.subs[0].rows.every(function(r){return !r.n&&Object.keys(r.v).every(function(k){return !r.v[k];});});
+  if(only){
+    var have=S.subs[0].name;
+    DEF_SUBS.forEach(function(n){if(n!==have)S.subs.push(newSub(n,['Nilai 1'],S.subs[0].rows.length||5));});
+  }
+  S.v=4;
 }
 if(!S.layout)S.layout='group';
 S.subs.forEach(function(x){x.cols.forEach(function(c,i){if(c.custom===undefined)c.custom=i>0&&JSON.stringify(c.cfg)!==JSON.stringify(x.cols[0].cfg);});});
@@ -280,8 +309,35 @@ function recompute(){
     var h=document.getElementById('k_'+c.id);
     if(h)h.textContent=resLabel(c)+' '+(CALC[c.id].chk.ok?'✓':'!');
   });
+  updTierSum(s);
   var sc=selCol(s),b=document.getElementById('chk');
   if(b&&sc){var k=CALC[sc.id].chk;b.className='badge '+(k.ok?'ok':'er');b.textContent=k.msg;}
+}
+function updTierSum(s){
+  var sc=selCol(s);if(!sc)return;
+  var g=sc.cfg,vals=CALC[sc.id].vals.filter(function(v){return !isNaN(v);}),N=vals.length;
+  function rankOf(v){var c=0;vals.forEach(function(x){if(x>v)c++;});return c+1;}
+  var rr=document.getElementById('ts_r');
+  if(rr){
+    var mn=parseNum(g.min),mx=parseNum(g.max);
+    rr.textContent=(isNaN(mn)||isNaN(mx))?'Isi nilai terendah dan tertinggi.':('Nilai asli paling rendah menjadi '+fmtN(mn)+', paling tinggi menjadi '+fmtN(mx)+'. Yang di tengah menyesuaikan.');
+  }
+  if(g.mode!=='tiers')return;
+  var ranks=vals.map(rankOf);
+  g.tiers.forEach(function(t,i){
+    var el=document.getElementById('ts_'+i),box=document.getElementById('tc_'+i);if(!el)return;
+    var f=parseNum(t.from),to=String(t.to).trim()===''?Infinity:parseNum(t.to),mi=parseNum(t.min),ma=parseNum(t.max),bad='';
+    if(isNaN(f)||isNaN(to))bad='Isi nomor peringkat dulu.';
+    else if(isNaN(mi)||isNaN(ma))bad='Isi nilai jadi dulu.';
+    else if(to<f)bad='Peringkat "sampai" lebih kecil dari "dari".';
+    if(bad){el.textContent=bad;el.className='tiers er';if(box)box.classList.add('bad');return;}
+    if(box)box.classList.remove('bad');
+    var lo=Math.min(mi,ma),hi=Math.max(mi,ma),cnt=ranks.filter(function(k){return k>=f&&k<=to;}).length;
+    var pr=to===Infinity?'Peringkat '+fmtN(f)+' sampai terakhir':(f===to?'Peringkat '+fmtN(f):'Peringkat '+fmtN(f)+'–'+fmtN(to));
+    var nv=lo===hi?'nilai '+fmtN(hi):'nilai '+fmtN(lo)+'–'+fmtN(hi);
+    el.className='tiers';
+    el.innerHTML='<b>'+esc(pr)+' → '+esc(nv)+'</b><br>'+(N?(cnt?cnt+' siswa di kelompok ini':'Belum ada siswa di kelompok ini'):'Isi nilai siswa untuk melihat jumlahnya');
+  });
 }
 function info(g,s){
   var n=s.cols.length;
@@ -324,7 +380,7 @@ function render(){
   }
   h+='</div>';
 
-  var wA=120,wR=130,wV=110,wNm=280,wRk=48,wDel=46,tw=wNm+wDel+(s.sortBy?wRk:0)+(s.avg?wV:0)+nc*(wA+wR);
+  var wA=120,wR=170,wV=110,wNm=280,wRk=48,wDel=46,tw=wNm+wDel+(s.sortBy?wRk:0)+(s.avg?wV:0)+nc*(wA+wR);
   h+='<div class="tw"><table style="width:'+tw+'px"><colgroup>'+(s.sortBy?'<col style="width:'+wRk+'px">':'')+'<col style="width:'+wNm+'px">';
   var cgA='<col style="width:'+wA+'px">',cgR='<col style="width:'+wR+'px">';
   if(grp){for(var q1=0;q1<nc;q1++)h+=cgA;for(var q2=0;q2<nc;q2++)h+=cgR;}
@@ -332,14 +388,14 @@ function render(){
   h+=(s.avg?'<col style="width:'+wV+'px">':'')+'<col style="width:'+wDel+'px"></colgroup><thead>';
   var rk=s.sortBy?'<th class="rk"></th>':'';
   if(grp&&nc){
-    h+='<tr>'+rk+'<th class="nm"></th><th class="grp" colspan="'+nc+'">Nilai asli</th><th class="grp rs" colspan="'+(nc+(s.avg?1:0))+'">Hasil katrol</th><th></th></tr>';
+    h+='<tr>'+rk+'<th class="nm"></th><th class="grp" colspan="'+nc+'">Nilai asli</th><th class="grp rs rsg" colspan="'+(nc+(s.avg?1:0))+'"><div class="rsgw"><span>Hasil katrol</span><span class="rsb"><button class="cp" data-act="copyall" title="Salin semua kolom hasil katrol (angka saja)">Salin nilai</button><button class="cp" data-act="copynames" title="Salin nama siswa beserta semua hasil katrol, lengkap dengan judul kolom">Salin + nama siswa</button></span></div></th><th></th></tr>';
   }
   h+='<tr>'+(s.sortBy?'<th class="rk">#</th>':'')+'<th class="nm">Nama siswa</th>';
   var thA=[],thR=[];
   s.cols.forEach(function(c){
     var armed=S.arm==='col:'+c.id;
     thA.push('<th class="src'+(c.id===S.sel?' sel':'')+'" data-act="sel" data-c="'+c.id+'"><div class="hc"><input type="text" class="hin" data-act="colname" data-c="'+c.id+'" value="'+esc(c.name)+'" aria-label="Nama kolom"'+' title="Klik untuk mengganti nama kolom">'+(nc>1?'<button class="hx'+(armed?' arm':'')+'" data-act="delcolid" data-c="'+c.id+'" title="Hapus kolom ini" aria-label="Hapus kolom">'+(armed?'Hapus?':'×')+'</button>':'')+'</div></th>');
-    thR.push('<th class="rs" id="k_'+c.id+'" data-act="sel" data-c="'+c.id+'">'+esc(rl(c))+'</th>');
+    thR.push('<th class="rs" data-act="sel" data-c="'+c.id+'"><div class="rsh"><span class="rsl" id="k_'+c.id+'">'+esc(rl(c))+'</span><button class="cp" data-act="copycolid" data-c="'+c.id+'" title="Salin kolom ini saja">Salin</button></div></th>');
   });
   var avgTh=s.avg?'<th class="rs">Rata-rata</th>':'';
   if(grp)h+=thA.join('')+thR.join('')+avgTh;
@@ -360,20 +416,12 @@ function render(){
     if(s.avg)h+='<td class="res" id="a_'+i+'" data-p="'+p+'" data-g="'+(1+2*nc)+'"></td>';
     h+='<td class="del"><button data-act="delrow" data-r="'+i+'" aria-label="Hapus siswa ini" title="Hapus siswa ini">×</button></td></tr>';
   });
-  h+='</tbody><tfoot><tr>'+(s.sortBy?'<td></td>':'')+'<td class="nm"></td>';
-  var btn=function(c){return '<td><button class="sm" data-act="copycolid" data-c="'+c.id+'">Salin</button></td>';};
-  if(grp){
-    if(nc)h+='<td colspan="'+nc+'"></td>';
-    s.cols.forEach(function(c){h+=btn(c);});
-  }else{
-    s.cols.forEach(function(c){h+='<td></td>'+btn(c);});
-  }
-  if(s.avg)h+='<td></td>';
-  h+='<td></td></tr></tfoot></table></div>';
+  h+='</tbody></table></div>';
   h+='<div id="selbar"><span id="selinfo"></span><button class="sm" data-act="copysel">Salin blok</button><button class="sm" data-act="clearsel">Hapus isi blok</button></div>';
   h+='<div class="copyrow">';
-  if(nc===1)h+='<button class="pri" data-act="copyall">Salin hasil katrol</button>';
-  else h+='<button class="pri" data-act="copyall">Salin semua hasil</button><button data-act="copycol">Salin kolom '+esc(sc?sc.name:'')+'</button>';
+  h+='<button class="pri" data-act="copyall">Salin nilai katrol</button>';
+  h+='<button data-act="copynames" title="Nama siswa + semua hasil katrol, dengan judul kolom">Salin + nama siswa</button>';
+  h+='<button data-act="copyfull" title="Nama siswa, nilai asli, dan hasil katrol, dengan judul kolom">Salin tabel lengkap</button>';
   h+='<span class="h">atau blok sel di tabel dengan mouse, lalu Ctrl+C</span></div>';
   h+='<p class="msg" id="cmsg">Klik sel nama paling atas, lalu tempel (Ctrl+V) dari Excel. Panah dan Enter memindahkan sel.</p>';
   h+='<textarea id="fb" rows="4" style="display:none;margin-top:6px" readonly></textarea>';
@@ -388,12 +436,16 @@ function render(){
     h+='<div class="fld"><label for="dec">Pembulatan</label><select id="dec" data-act="dec"><option value="0"'+(+g.dec===0?' selected':'')+'>Bulat</option><option value="1"'+(+g.dec===1?' selected':'')+'>1 desimal</option><option value="2"'+(+g.dec===2?' selected':'')+'>2 desimal</option></select></div></div>';
     if(g.mode==='range'){
       h+='<div class="g2" style="margin-top:10px"><div class="fld"><label for="cmin">Nilai terendah</label><input type="text" id="cmin" inputmode="decimal" data-act="cmin" value="'+esc(g.min)+'"></div><div class="fld"><label for="cmax">Nilai tertinggi</label><input type="text" id="cmax" inputmode="decimal" data-act="cmax" value="'+esc(g.max)+'"></div></div>';
+      h+='<div class="tiers" id="ts_r" style="margin-top:8px"></div>';
     }else{
-      h+='<div style="margin-top:12px"><div class="tier hd h"><span>Dari</span><span>Sampai</span><span>Min</span><span>Maks</span><span></span></div>';
+      h+='<div class="tipbox">Siswa diurutkan dari nilai asli <b>tertinggi</b> (peringkat 1) ke terendah. Bagi mereka ke beberapa kelompok, lalu tentukan nilai baru tiap kelompok.</div>';
       g.tiers.forEach(function(t,i){
-        h+='<div class="tier"><input type="text" inputmode="numeric" data-act="tier" data-k="from" data-i="'+i+'" value="'+esc(t.from)+'" aria-label="Dari peringkat"><input type="text" inputmode="numeric" data-act="tier" data-k="to" data-i="'+i+'" value="'+esc(t.to)+'" placeholder="akhir" aria-label="Sampai peringkat"><input type="text" inputmode="decimal" data-act="tier" data-k="min" data-i="'+i+'" value="'+esc(t.min)+'" aria-label="Nilai terendah"><input type="text" inputmode="decimal" data-act="tier" data-k="max" data-i="'+i+'" value="'+esc(t.max)+'" aria-label="Nilai tertinggi"><button class="sm" data-act="tierdel" data-i="'+i+'" aria-label="Hapus kelompok" title="Hapus kelompok">×</button></div>';
+        h+='<div class="tierc" id="tc_'+i+'"><div class="tierh"><span class="tiern">Kelompok '+(i+1)+'</span><button class="hx" data-act="tierdel" data-i="'+i+'" aria-label="Hapus kelompok" title="Hapus kelompok ini">×</button></div>';
+        h+='<div class="tierl"><span class="tlab">Peringkat</span><input type="text" inputmode="numeric" data-act="tier" data-k="from" data-i="'+i+'" value="'+esc(t.from)+'" aria-label="Dari peringkat"><span class="tsd">sampai</span><input type="text" inputmode="numeric" data-act="tier" data-k="to" data-i="'+i+'" value="'+esc(t.to)+'" placeholder="terakhir" aria-label="Sampai peringkat"></div>';
+        h+='<div class="tierl"><span class="tlab">Nilai jadi</span><input type="text" inputmode="decimal" data-act="tier" data-k="min" data-i="'+i+'" value="'+esc(t.min)+'" aria-label="Nilai terendah kelompok"><span class="tsd">sampai</span><input type="text" inputmode="decimal" data-act="tier" data-k="max" data-i="'+i+'" value="'+esc(t.max)+'" aria-label="Nilai tertinggi kelompok"></div>';
+        h+='<div class="tiers" id="ts_'+i+'"></div></div>';
       });
-      h+='<button class="sm" data-act="tieradd">+ Kelompok</button><p class="msg">Dari dan Sampai = nomor peringkat. Min dan Maks = nilai setelah katrol. Angka kelompok berikutnya terisi otomatis, tapi tetap bisa diganti. Kosongkan "Sampai" untuk peringkat terakhir.</p></div>';
+      h+='<button class="sm" data-act="tieradd">+ Tambah kelompok</button><p class="msg">Kelompok berikutnya terisi otomatis, tapi tetap bisa diganti. Kosongkan kotak "sampai" peringkat di kelompok terakhir supaya semua sisa siswa ikut masuk.</p>';
     }
     h+='<label class="chk"><input type="checkbox" data-act="nodown"'+(g.noDown?' checked':'')+'> <span>Nilai hasil tidak boleh lebih rendah dari nilai asli</span></label>';
     if(nc>1)h+='<label class="chk"><input type="checkbox" data-act="custom"'+(sc.custom?' checked':'')+'> <span>Aturan khusus untuk kolom '+esc(sc.name)+' saja</span></label>';
@@ -486,15 +538,20 @@ function copyText(text,okMsg){
     navigator.clipboard.writeText(text).then(function(){fb.style.display='none';m.textContent=okMsg||'Tersalin. Tempel di Excel.';},manual);
   }catch(e){manual();}
 }
-function buildCopy(s,cols){
+function buildCopy(s,cols,mode){
   var calcs=cols.map(function(c){return CALC[c.id];});
-  var lines=[];
-  if(s.withLabel){
-    var hd=['Nama'];cols.forEach(function(c){hd.push(c.name+' (katrol)');});if(s.avg&&cols.length===s.cols.length)hd.push('Rata-rata');
+  var lines=[],lab=mode==='names'||mode==='full'||(!mode&&s.withLabel),full=mode==='full';
+  if(lab){
+    var hd=full?['No','Nama']:['Nama'];
+    if(full)cols.forEach(function(c){hd.push(c.name+' (asli)');});
+    cols.forEach(function(c){hd.push(c.name+' (katrol)');});if(s.avg&&cols.length===s.cols.length)hd.push('Rata-rata');
     lines.push(hd.join('\t'));
   }
   s.rows.forEach(function(r,i){
-    var cells=[];if(s.withLabel)cells.push(r.n||('Siswa '+(i+1)));
+    var cells=[];
+    if(full)cells.push(i+1);
+    if(lab)cells.push(r.n||('Siswa '+(i+1)));
+    if(full)cols.forEach(function(c){cells.push(String(r.v[c.id]==null?'':r.v[c.id]).trim());});
     cols.forEach(function(c){cells.push(fmt(CALC[c.id].out[i],+c.cfg.dec,S.sep));});
     if(s.avg&&cols.length===s.cols.length)cells.push(fmt(avgOf(calcs,i),2,S.sep));
     lines.push(cells.join('\t'));
@@ -739,7 +796,9 @@ document.addEventListener('click',function(e){
   }
   if(a==='copycol'){copyText(buildCopy(s,[sc]));return;}
   if(a==='copycolid'){var cc=s.cols.filter(function(x){return x.id===el.getAttribute('data-c');})[0];if(cc)copyText(buildCopy(s,[cc]),'Kolom '+cc.name+' tersalin.');return;}
-  if(a==='copyall'){copyText(buildCopy(s,s.cols));return;}
+  if(a==='copyall'){copyText(buildCopy(s,s.cols),'Semua hasil katrol tersalin. Tempel di Excel.');return;}
+  if(a==='copynames'){copyText(buildCopy(s,s.cols,'names'),'Nama siswa dan hasil katrol tersalin (dengan judul kolom). Tempel di Excel.');return;}
+  if(a==='copyfull'){copyText(buildCopy(s,s.cols,'full'),'Tabel lengkap tersalin: nama, nilai asli, dan hasil katrol. Tempel di Excel.');return;}
   if(a==='copysel'){copyText(selText(),'Blok tersalin. Tempel di Excel.');return;}
   if(a==='clearsel'){clearSel();return;}
   if(a==='deltab'||a==='delcol'||a==='reset'){
